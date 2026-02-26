@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "A Zalgo text generator app with a dark/scary aesthetic. Features a split layout: left text input, Scary Level slider (1–10), large purple 'Create Zalgo!' button, and a right panel showing the generated Zalgo output. Includes Copy to Clipboard and Clear All buttons. Black background, neon-white accents, shimmer and glitch effects. Pure frontend, client-side TypeScript.",
+  "architectural_notes": [
+    "Pure frontend app — all Zalgo generation happens client-side in TypeScript, no backend needed"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-remove-the-show-random-example-button-from-the-ui-the-remaining-buttons-copy-to-clipboard-and-clear-all-should-stay-in-place-along-with-all-other-existing-functionality-text-input-scary-level-slider-purple-create-zalgo-button-and-zalgo-output-panel",
+      "title": "Remove the 'Show random example' button from the UI. The remaining buttons — Copy to Clipboard and Clear All — should stay in place, along with all other existing functionality (text input, Scary Level slider, purple Create Zalgo! button, and Zalgo output panel).",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [],
+  "gameProjectType": "none",
+  "projectName": "Zalgo Generator",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

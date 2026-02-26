@@ -1,0 +1,23 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-remove-the-show-random-example-button-from-the-ui-the-remaining-buttons-copy-to-clipboard-and-clear-all-should-stay-in-place-along-with-all-other-existing-functionality-text-input-scary-level-slider-purple-create-zalgo-button-and-zalgo-output-panel",
+      "featureTitle": "Remove the 'Show random example' button from the UI. The remaining buttons — Copy to Clipboard and Clear All — should stay in place, along with all other existing functionality (text input, Scary Level slider, purple Create Zalgo! button, and Zalgo output panel).",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

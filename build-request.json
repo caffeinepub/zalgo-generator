@@ -1,0 +1,40 @@
+{
+  "kind": "build_request",
+  "title": "Remove 'Show random example' button",
+  "projectName": "Zalgo Generator",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Remove the 'Show random example' button from the UI. The remaining buttons — Copy to Clipboard and Clear All — should stay in place, along with all other existing functionality (text input, Scary Level slider, purple Create Zalgo! button, and Zalgo output panel).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-8"
+        ],
+        "quotes": [
+          "delete the \"Show random example\" button"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The 'Show random example' button is no longer visible anywhere in the UI.",
+        "The Copy to Clipboard and Clear All buttons remain present and functional.",
+        "All other UI elements (text input, Scary Level slider, Create Zalgo! button, output panel) remain unchanged.",
+        "No layout breakage or empty space is left where the button was."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not remove or modify any other buttons or UI elements.",
+    "Do not alter the dark/scary visual theme, glitch effects, or layout structure."
+  ],
+  "nonGoals": [
+    "Adding any new buttons or features.",
+    "Changing the Zalgo generation logic.",
+    "Modifying the backend."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

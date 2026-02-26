@@ -1,0 +1,5 @@
+{
+  "frontend/src/App.tsx": "Full Zalgo Generator app with dark/scary aesthetic — text input, Scary Level slider (1–10), purple \"Create Zalgo!\" button, live Zalgo output panel, Copy to Clipboard and Clear All buttons. No \"Show random example\" button. Pure client-side TypeScript Zalgo generation with glitch/shimmer effects.",
+  "frontend/src/index.css": "Global styles for the Zalgo Generator — OKLCH dark purple/black design tokens, Google Fonts imports (Creepster, Share Tech Mono, Inter), keyframe animations (shimmer, glitch, pulse-glow, flicker, scanlines, orb drift), and all component-level CSS classes.",
+  "frontend/tailwind.config.js": "Tailwind config extended with Creepster/Share Tech Mono/Inter font families, OKLCH color tokens, glow box-shadow, and standard shadcn/ui theme mappings."
+}

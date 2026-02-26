@@ -1,0 +1,24 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Remove 'Show random example' button",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Remove the 'Show random example' button from the UI while preserving all other functionality and layout",
+      "acceptanceCriteria": [
+        "The 'Show random example' button is no longer visible anywhere in the UI.",
+        "The Copy to Clipboard and Clear All buttons remain present and functional.",
+        "All other UI elements (text input, Scary Level slider, Create Zalgo! button, output panel) remain unchanged.",
+        "No layout breakage or empty space is left where the button was."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Remove the 'Show random example' button from the UI by deleting the button element and its associated click handler. Ensure the remaining buttons (Copy to Clipboard, Clear All) and all other UI elements (text input, Scary Level slider, Create Zalgo! button, output panel) remain in place with proper spacing and layout."
+        }
+      ]
+    }
+  ]
+}

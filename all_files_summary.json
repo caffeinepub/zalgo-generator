@@ -1,0 +1,14 @@
+{
+  "backend/main.mo": "Empty Motoko actor serving as the backend canister placeholder with no implemented methods.",
+  "feature_evidence.json": "Feature evidence report confirming that the 'Show random example' button was removed from the UI while all other functionality remains, referencing App.tsx as the implementing file.",
+  "frontend-file-summaries.txt": "JSON-formatted summaries of the three main frontend source files describing the Zalgo Generator app, its global styles, and Tailwind config.",
+  "frontend/index.css": "Base Tailwind CSS file defining light and dark mode OKLCH design tokens for the shadcn/ui component theme.",
+  "frontend/index.html": "Minimal HTML entry point for the Zalgo Generator app that mounts the React root and loads main.tsx.",
+  "frontend/src/App.tsx": "Main React component implementing the Zalgo Generator with text input, Scary Level slider, Create Zalgo button, output panel, Copy to Clipboard, and Clear All — without a 'Show random example' button.",
+  "frontend/src/hooks/useActor.ts": "Custom React hook that creates and caches an ICP backend actor using React Query, recreating it when the Internet Identity changes.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Custom React hook and context provider for Internet Identity authentication, exposing login/logout functions and identity state via AuthClient.",
+  "frontend/src/index.css": "Global stylesheet for the Zalgo Generator importing Google Fonts, defining OKLCH dark purple design tokens, and declaring keyframe animations for shimmer, glitch, pulse-glow, flicker, and other effects.",
+  "frontend/src/main.tsx": "React app entry point that wraps the App component with QueryClientProvider and InternetIdentityProvider before rendering to the DOM.",
+  "frontend/tailwind.config.js": "Tailwind configuration extending the theme with Creepster/Share Tech Mono/Inter fonts, OKLCH color tokens, a purple glow box-shadow, and standard shadcn/ui mappings.",
+  "project_state.json": "Tracks project state for a client-side Zalgo text generator app, including feature history, architectural notes, and UI/design specifications. Records that the 'Show random example' button was removed while other features remain intact."
+}

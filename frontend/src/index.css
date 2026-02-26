@@ -1,0 +1,585 @@
+@import url('https://fonts.googleapis.com/css2?family=Creepster&family=Share+Tech+Mono&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Design tokens ─────────────────────────────────────────────────────────── */
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Light mode (unused — app is always dark) */
+    --background: 0.08 0 0;
+    --foreground: 0.95 0 0;
+    --card: 0.11 0 0;
+    --card-foreground: 0.95 0 0;
+    --popover: 0.11 0 0;
+    --popover-foreground: 0.95 0 0;
+    --primary: 0.62 0.22 295;
+    --primary-foreground: 0.98 0 0;
+    --secondary: 0.15 0 0;
+    --secondary-foreground: 0.85 0 0;
+    --muted: 0.14 0 0;
+    --muted-foreground: 0.55 0 0;
+    --accent: 0.62 0.22 295;
+    --accent-foreground: 0.98 0 0;
+    --destructive: 0.58 0.22 27;
+    --destructive-foreground: 0.98 0 0;
+    --border: 0.22 0.04 295;
+    --input: 0.18 0.03 295;
+    --ring: 0.62 0.22 295;
+    --chart-1: 0.62 0.22 295;
+    --chart-2: 0.55 0.18 310;
+    --chart-3: 0.48 0.15 270;
+    --chart-4: 0.70 0.20 280;
+    --chart-5: 0.75 0.18 300;
+    --sidebar: 0.10 0 0;
+    --sidebar-foreground: 0.95 0 0;
+    --sidebar-primary: 0.62 0.22 295;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.15 0 0;
+    --sidebar-accent-foreground: 0.85 0 0;
+    --sidebar-border: 0.22 0.04 295;
+    --sidebar-ring: 0.62 0.22 295;
+  }
+
+  .dark {
+    --background: 0.08 0 0;
+    --foreground: 0.95 0 0;
+    --card: 0.11 0 0;
+    --card-foreground: 0.95 0 0;
+    --popover: 0.13 0 0;
+    --popover-foreground: 0.95 0 0;
+    --primary: 0.62 0.22 295;
+    --primary-foreground: 0.98 0 0;
+    --secondary: 0.15 0 0;
+    --secondary-foreground: 0.85 0 0;
+    --muted: 0.14 0 0;
+    --muted-foreground: 0.55 0 0;
+    --accent: 0.62 0.22 295;
+    --accent-foreground: 0.98 0 0;
+    --destructive: 0.58 0.22 27;
+    --destructive-foreground: 0.98 0 0;
+    --border: 0.22 0.04 295;
+    --input: 0.18 0.03 295;
+    --ring: 0.62 0.22 295;
+    --chart-1: 0.62 0.22 295;
+    --chart-2: 0.55 0.18 310;
+    --chart-3: 0.48 0.15 270;
+    --chart-4: 0.70 0.20 280;
+    --chart-5: 0.75 0.18 300;
+    --sidebar: 0.10 0 0;
+    --sidebar-foreground: 0.95 0 0;
+    --sidebar-primary: 0.62 0.22 295;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.15 0 0;
+    --sidebar-accent-foreground: 0.85 0 0;
+    --sidebar-border: 0.22 0.04 295;
+    --sidebar-ring: 0.62 0.22 295;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+  }
+}
+
+/* ─── Keyframes ─────────────────────────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { opacity: 0.4; transform: translateX(-100%); }
+  100% { opacity: 0.0; transform: translateX(100%); }
+}
+
+@keyframes glitch-1 {
+  0%, 100% { clip-path: inset(0 0 95% 0); transform: translate(-2px, 0); }
+  20%       { clip-path: inset(30% 0 50% 0); transform: translate(2px, 0); }
+  40%       { clip-path: inset(60% 0 20% 0); transform: translate(-1px, 0); }
+  60%       { clip-path: inset(80% 0 5%  0); transform: translate(1px, 0); }
+  80%       { clip-path: inset(10% 0 80% 0); transform: translate(-2px, 0); }
+}
+
+@keyframes glitch-2 {
+  0%, 100% { clip-path: inset(50% 0 30% 0); transform: translate(2px, 0); opacity: 0.6; }
+  25%       { clip-path: inset(10% 0 70% 0); transform: translate(-2px, 0); opacity: 0.4; }
+  50%       { clip-path: inset(70% 0 10% 0); transform: translate(1px, 0);  opacity: 0.7; }
+  75%       { clip-path: inset(20% 0 60% 0); transform: translate(-1px, 0); opacity: 0.5; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 12px 2px oklch(0.62 0.22 295 / 0.35), 0 0 40px 8px oklch(0.62 0.22 295 / 0.12); }
+  50%       { box-shadow: 0 0 24px 6px oklch(0.62 0.22 295 / 0.55), 0 0 60px 16px oklch(0.62 0.22 295 / 0.22); }
+}
+
+@keyframes flicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+  20%, 24%, 55% { opacity: 0.6; }
+}
+
+@keyframes orb-drift-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(40px, -30px) scale(1.1); }
+  66%       { transform: translate(-20px, 20px) scale(0.95); }
+}
+
+@keyframes orb-drift-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(-50px, 30px) scale(1.05); }
+  66%       { transform: translate(30px, -20px) scale(0.9); }
+}
+
+@keyframes scanline-scroll {
+  0%   { background-position: 0 0; }
+  100% { background-position: 0 100vh; }
+}
+
+/* ─── Layout ─────────────────────────────────────────────────────────────────── */
+.app-root {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  background-color: oklch(0.06 0 0);
+}
+
+/* Ambient orbs */
+.bg-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-orb-1 {
+  width: 500px;
+  height: 500px;
+  top: -120px;
+  left: -100px;
+  background: radial-gradient(circle, oklch(0.35 0.18 295 / 0.25) 0%, transparent 70%);
+  animation: orb-drift-1 18s ease-in-out infinite;
+}
+
+.bg-orb-2 {
+  width: 400px;
+  height: 400px;
+  bottom: -80px;
+  right: -80px;
+  background: radial-gradient(circle, oklch(0.30 0.15 310 / 0.20) 0%, transparent 70%);
+  animation: orb-drift-2 22s ease-in-out infinite;
+}
+
+/* Scanlines overlay */
+.scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    oklch(0 0 0 / 0.06) 3px,
+    oklch(0 0 0 / 0.06) 4px
+  );
+  animation: scanline-scroll 8s linear infinite;
+}
+
+/* ─── Header ─────────────────────────────────────────────────────────────────── */
+.app-header {
+  position: relative;
+  z-index: 10;
+  padding: 2rem 1.5rem 1.5rem;
+  border-bottom: 1px solid oklch(0.22 0.04 295 / 0.5);
+  background: linear-gradient(
+    to bottom,
+    oklch(0.10 0.02 295 / 0.8),
+    transparent
+  );
+  backdrop-filter: blur(4px);
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo-icon {
+  width: 2.2rem;
+  height: 2.2rem;
+  color: oklch(0.75 0.22 295);
+  filter: drop-shadow(0 0 8px oklch(0.62 0.22 295 / 0.8));
+  animation: flicker 4s infinite;
+}
+
+.logo-title {
+  font-family: 'Creepster', cursive;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: oklch(0.96 0 0);
+  text-shadow:
+    0 0 10px oklch(0.75 0.22 295 / 0.7),
+    0 0 30px oklch(0.62 0.22 295 / 0.4);
+}
+
+.logo-z {
+  color: oklch(0.78 0.24 295);
+  text-shadow:
+    0 0 12px oklch(0.78 0.24 295 / 0.9),
+    0 0 40px oklch(0.62 0.22 295 / 0.6);
+}
+
+.logo-gen {
+  color: oklch(0.75 0.05 295);
+}
+
+.header-tagline {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.8rem;
+  color: oklch(0.55 0.08 295);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* ─── Main ───────────────────────────────────────────────────────────────────── */
+.app-main {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  padding: 2rem 1.5rem;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.editor-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  .editor-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ─── Panels ─────────────────────────────────────────────────────────────────── */
+.panel {
+  background: oklch(0.10 0.015 295 / 0.85);
+  border: 1px solid oklch(0.22 0.06 295 / 0.6);
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  backdrop-filter: blur(8px);
+  box-shadow:
+    0 4px 24px oklch(0 0 0 / 0.4),
+    inset 0 1px 0 oklch(0.35 0.08 295 / 0.2);
+  transition: box-shadow 0.3s ease;
+}
+
+.panel:hover {
+  box-shadow:
+    0 4px 32px oklch(0 0 0 / 0.5),
+    0 0 0 1px oklch(0.35 0.10 295 / 0.3),
+    inset 0 1px 0 oklch(0.35 0.08 295 / 0.2);
+}
+
+.panel-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.panel-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: oklch(0.72 0.18 295);
+}
+
+.panel-hint {
+  font-size: 0.72rem;
+  color: oklch(0.42 0.04 295);
+  font-style: italic;
+}
+
+/* ─── Textarea ───────────────────────────────────────────────────────────────── */
+.zalgo-textarea {
+  font-family: 'Share Tech Mono', monospace !important;
+  font-size: 0.95rem !important;
+  line-height: 1.7 !important;
+  background: oklch(0.07 0.01 295 / 0.9) !important;
+  border: 1px solid oklch(0.22 0.06 295 / 0.7) !important;
+  border-radius: 8px !important;
+  color: oklch(0.92 0 0) !important;
+  resize: vertical;
+  min-height: 200px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.zalgo-textarea:focus {
+  border-color: oklch(0.62 0.22 295 / 0.8) !important;
+  box-shadow: 0 0 0 2px oklch(0.62 0.22 295 / 0.2), 0 0 16px oklch(0.62 0.22 295 / 0.15) !important;
+  outline: none !important;
+}
+
+.zalgo-textarea::placeholder {
+  color: oklch(0.38 0.04 295) !important;
+}
+
+/* ─── Slider ─────────────────────────────────────────────────────────────────── */
+.slider-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.slider-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.slider-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: oklch(0.65 0.10 295);
+}
+
+.slider-value {
+  font-family: 'Creepster', cursive;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: oklch(0.78 0.24 295);
+  text-shadow: 0 0 10px oklch(0.62 0.22 295 / 0.7);
+  min-width: 2rem;
+  text-align: right;
+}
+
+.zalgo-slider [data-slot="slider-track"] {
+  background: oklch(0.18 0.04 295) !important;
+  height: 6px !important;
+}
+
+.zalgo-slider [data-slot="slider-range"] {
+  background: linear-gradient(to right, oklch(0.45 0.18 295), oklch(0.72 0.24 295)) !important;
+}
+
+.zalgo-slider [data-slot="slider-thumb"] {
+  width: 20px !important;
+  height: 20px !important;
+  background: oklch(0.78 0.24 295) !important;
+  border: 2px solid oklch(0.90 0 0) !important;
+  box-shadow: 0 0 10px oklch(0.62 0.22 295 / 0.8) !important;
+}
+
+.slider-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.65rem;
+  color: oklch(0.38 0.04 295);
+  font-family: 'Share Tech Mono', monospace;
+  letter-spacing: 0.05em;
+}
+
+/* ─── Generate button ────────────────────────────────────────────────────────── */
+.btn-generate {
+  width: 100%;
+  height: 3.2rem !important;
+  font-family: 'Creepster', cursive !important;
+  font-size: 1.35rem !important;
+  letter-spacing: 0.08em !important;
+  background: linear-gradient(135deg, oklch(0.42 0.22 295), oklch(0.55 0.26 285)) !important;
+  border: 1px solid oklch(0.65 0.22 295 / 0.6) !important;
+  color: oklch(0.98 0 0) !important;
+  border-radius: 8px !important;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  animation: pulse-glow 3s ease-in-out infinite;
+  transition: transform 0.15s, filter 0.15s;
+}
+
+.btn-generate::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    oklch(1 0 0 / 0.12) 50%,
+    transparent 70%
+  );
+  animation: shimmer 2.5s ease-in-out infinite;
+}
+
+.btn-generate:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.15);
+}
+
+.btn-generate:active {
+  transform: translateY(0);
+}
+
+.btn-icon {
+  width: 1.2rem;
+  height: 1.2rem;
+  margin-right: 0.4rem;
+}
+
+/* ─── Output area ────────────────────────────────────────────────────────────── */
+.output-area {
+  min-height: 200px;
+  background: oklch(0.06 0.01 295 / 0.9);
+  border: 1px solid oklch(0.22 0.06 295 / 0.5);
+  border-radius: 8px;
+  padding: 1rem;
+  overflow-y: auto;
+  max-height: 340px;
+  position: relative;
+}
+
+.zalgo-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 180px;
+}
+
+.placeholder-text {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.8rem;
+  color: oklch(0.32 0.04 295);
+  font-style: italic;
+  text-align: center;
+}
+
+.zalgo-result-text {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 1.05rem;
+  line-height: 2.8;
+  color: oklch(0.95 0 0);
+  word-break: break-all;
+  white-space: pre-wrap;
+  text-shadow:
+    0 0 6px oklch(0.78 0.22 295 / 0.5),
+    0 0 20px oklch(0.62 0.22 295 / 0.25);
+}
+
+/* ─── Action buttons ─────────────────────────────────────────────────────────── */
+.action-buttons {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.btn-action {
+  flex: 1;
+  min-width: 130px;
+  font-family: 'Share Tech Mono', monospace !important;
+  font-size: 0.78rem !important;
+  letter-spacing: 0.06em !important;
+  border-radius: 6px !important;
+  transition: all 0.2s !important;
+}
+
+.btn-copy {
+  border-color: oklch(0.45 0.14 295 / 0.6) !important;
+  color: oklch(0.72 0.18 295) !important;
+  background: oklch(0.12 0.03 295 / 0.5) !important;
+}
+
+.btn-copy:hover:not(:disabled) {
+  border-color: oklch(0.62 0.22 295) !important;
+  background: oklch(0.18 0.06 295 / 0.6) !important;
+  box-shadow: 0 0 12px oklch(0.62 0.22 295 / 0.25) !important;
+  color: oklch(0.88 0.20 295) !important;
+}
+
+.btn-clear {
+  border-color: oklch(0.35 0.08 10 / 0.5) !important;
+  color: oklch(0.65 0.12 10) !important;
+  background: oklch(0.10 0.02 10 / 0.4) !important;
+}
+
+.btn-clear:hover:not(:disabled) {
+  border-color: oklch(0.58 0.18 27) !important;
+  background: oklch(0.15 0.05 10 / 0.5) !important;
+  box-shadow: 0 0 12px oklch(0.58 0.18 27 / 0.25) !important;
+  color: oklch(0.80 0.18 27) !important;
+}
+
+.btn-action:disabled {
+  opacity: 0.35 !important;
+  cursor: not-allowed !important;
+}
+
+.btn-icon-sm {
+  width: 0.9rem;
+  height: 0.9rem;
+  margin-right: 0.35rem;
+}
+
+/* ─── Footer ─────────────────────────────────────────────────────────────────── */
+.app-footer {
+  position: relative;
+  z-index: 10;
+  padding: 1.25rem 1.5rem;
+  border-top: 1px solid oklch(0.18 0.04 295 / 0.5);
+  text-align: center;
+}
+
+.footer-text {
+  font-size: 0.72rem;
+  color: oklch(0.38 0.04 295);
+  font-family: 'Share Tech Mono', monospace;
+  letter-spacing: 0.05em;
+}
+
+.footer-heart {
+  color: oklch(0.62 0.22 295);
+  text-shadow: 0 0 6px oklch(0.62 0.22 295 / 0.7);
+}
+
+.footer-link {
+  color: oklch(0.58 0.14 295);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-link:hover {
+  color: oklch(0.78 0.22 295);
+  text-shadow: 0 0 8px oklch(0.62 0.22 295 / 0.5);
+}
